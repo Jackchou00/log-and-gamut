@@ -287,11 +287,33 @@ input {
 /* Segmented track: no per-button outlines, and concentric radii
    (outer 10px = inner 7px + 3px padding) so the corners read as one shape. */
 .seg {
+  position: relative;
   display: flex;
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
   background: var(--track);
+}
+
+/* Caption centred under each control (text comes from data-label).
+   Same styling as the chart axis titles: CHROME.title / CHROME.titleSize in app.js. */
+.seg[data-label] {
+  margin-bottom: 20px;
+}
+
+.seg[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  color: #6c7079;
+  font-size: 13.2px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .seg button {
@@ -337,6 +359,7 @@ input {
 .clear-btn {
   width: 100%;
   margin-top: auto;
+  margin-bottom: 6px;
   padding: 9px 4px;
   border: 0;
   border-radius: 10px;
@@ -437,6 +460,14 @@ input {
     gap: 6px;
   }
 
+  .seg[data-label] {
+    margin-bottom: 19px;
+  }
+
+  .seg[data-label]::after {
+    top: calc(100% + 3px);
+  }
+
   .seg button,
   .clear-btn {
     padding: 5px 2px;
@@ -502,6 +533,14 @@ input {
     gap: 6px;
   }
 
+  .seg[data-label] {
+    margin-bottom: 19px;
+  }
+
+  .seg[data-label]::after {
+    top: calc(100% + 3px);
+  }
+
   .seg button,
   .clear-btn {
     padding: 6px 2px;
@@ -532,13 +571,27 @@ input {
   }
 
   .button-col {
-    gap: 4px;
+    gap: 3px;
     padding: 6px 5px 5px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .seg[data-label] {
+    margin-bottom: 17px;
+  }
+
+  .seg[data-label]::after {
+    top: calc(100% + 1px);
+  }
+
+  .clear-btn {
+    margin-bottom: 2px;
   }
 
   .seg button,
   .clear-btn {
-    padding: 3px;
+    padding: 2px;
     font-size: 11px;
   }
 }
