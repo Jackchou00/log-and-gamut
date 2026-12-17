@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log and Gamut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="curves.js" defer></script>
+  <script src="gamut-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="app">
+    <section class="pane">
+      <div class="plot">
+        <canvas id="curve-chart" role="img" aria-label="Log curve chart"></canvas>
+        <div id="curve-legend" class="chart-legend" hidden></div>
+      </div>
+      <div class="panel">
+        <div class="list-col">
+          <input id="curve-search" class="search" type="search" placeholder="Search" aria-label="Search curves" autocomplete="off"
+            spellcheck="false">
+          <div id="curve-list" class="list" role="group" aria-label="Curves"></div>
+        </div>
+        <div class="button-col">
+          <div class="seg" data-control="curve-x-range" role="group" aria-label="X-axis range">
+            <button type="button" data-value="lock" aria-pressed="true">Lock</button>
+            <button type="button" data-value="auto" aria-pressed="false">Auto</button>
+          </div>
+          <div class="seg" data-control="curve-x-base" role="group" aria-label="X-axis reference">
+            <button type="button" data-value="18" aria-pressed="true">18%</button>
+            <button type="button" data-value="100" aria-pressed="false">100%</button>
+          </div>
+          <div class="seg" data-control="curve-y-unit" role="group" aria-label="Y-axis unit">
+            <button type="button" data-value="unit" aria-pressed="true">0-1</button>
+            <button type="button" data-value="10bit" aria-pressed="false">10bit</button>
+          </div>
+          <button type="button" class="clear-btn" id="curve-clear">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="plot">
+        <canvas id="gamut-chart" role="img" aria-label="Chromaticity diagram"></canvas>
+        <div id="gamut-legend" class="chart-legend" hidden></div>
+      </div>
+      <div class="panel">
+        <div class="list-col">
+          <input id="gamut-search" class="search" type="search" placeholder="Search" aria-label="Search gamuts" autocomplete="off"
+            spellcheck="false">
+          <div id="gamut-list" class="list" role="group" aria-label="Gamuts"></div>
+        </div>
+        <div class="button-col">
+          <div class="seg" data-control="gamut-space" role="group" aria-label="Chromaticity coordinate system">
+            <button type="button" data-value="1931" aria-pressed="true">CIE 1931</button>
+            <button type="button" data-value="1976" aria-pressed="false">CIE 1976</button>
+          </div>
+          <div class="seg" data-control="gamut-range" role="group" aria-label="X/Y range">
+            <button type="button" data-value="lock" aria-pressed="true">Lock</button>
+            <button type="button" data-value="auto" aria-pressed="false">Auto</button>
+          </div>
+          <div class="seg" data-control="gamut-color" role="group" aria-label="Chromaticity colors">
+            <button type="button" data-value="on" aria-pressed="true">Color On</button>
+            <button type="button" data-value="off" aria-pressed="false">Color Off</button>
+          </div>
+          <button type="button" class="clear-btn" id="gamut-clear">Clear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

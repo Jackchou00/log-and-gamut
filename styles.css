@@ -1,0 +1,554 @@
+/* ------------------------------------------------------------------ */
+/*  Tokens                                                            */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --bg: #ffffff;
+  --tray: #f7f7f9;
+  --tray-2: #f2f3f5;
+  --line: #e5e6ea;
+  --line-strong: #d3d6dc;
+  --line-hover: #bcc0c9;
+  --ink: #1b1c1f;
+  --text: #2b2d33;
+  --text-faint: #a0a4ad;
+  --hover: #f2f3f5;
+  --active: #e8eaee;
+  --track: #e9ebef;
+  --track-hover: #e1e4e9;
+  --track-active: #d8dbe1;
+  --focus: rgba(27, 28, 31, 0.12);
+  --radius: 8px;
+  --shadow-float: 0 1px 2px rgba(16, 18, 23, 0.06), 0 8px 20px rgba(16, 18, 23, 0.08);
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 140ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  color-scheme: light;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--bg);
+  font-family: 'Josefin Sans', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layout                                                            */
+/* ------------------------------------------------------------------ */
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.pane {
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane + .pane {
+  border-left: 1px solid var(--line);
+}
+
+.plot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 16px 6px 10px;
+}
+
+.plot canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 208px;
+  min-width: 0;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+}
+
+.list-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 6px 8px 10px;
+  border-right: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Search                                                            */
+/* ------------------------------------------------------------------ */
+
+.search {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  outline: none;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.search::placeholder {
+  color: var(--text-faint);
+}
+
+.search:hover {
+  border-color: var(--line-hover);
+}
+
+.search:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* ------------------------------------------------------------------ */
+/*  List                                                              */
+/* ------------------------------------------------------------------ */
+
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #d6d9df transparent;
+}
+
+.list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.list::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: #d6d9df;
+  background-clip: content-box;
+}
+
+.list::-webkit-scrollbar-thumb:hover {
+  background: #b9bdc6;
+  background-clip: content-box;
+}
+
+.list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 14.4px;
+  line-height: 1.45;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease);
+}
+
+.list-item[hidden] {
+  display: none;
+}
+
+.list-item:hover {
+  background: var(--hover);
+}
+
+.list-item:active {
+  background: var(--active);
+}
+
+/* Checked rows stay quietly lit so the active set reads at a glance. */
+.list-item:has(input:checked) {
+  background: var(--tray);
+  color: var(--ink);
+}
+
+.list-item:has(input:checked):hover {
+  background: var(--tray-2);
+}
+
+.list-item input {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1px solid #c6cad1;
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--bg) center / 11px 11px no-repeat;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), transform 90ms var(--ease);
+}
+
+.list-item input:hover {
+  border-color: #8d929c;
+}
+
+.list-item input:active {
+  transform: scale(0.88);
+}
+
+.list-item input:checked {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.4l2.3 2.3 4.5-5.1' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.list-item input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.list-swatch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  transition: background-color 220ms var(--ease);
+}
+
+/* Faint track so unchecked rows keep the same rhythm as checked ones. */
+.list-swatch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #e4e6ea;
+  transition: opacity 220ms var(--ease);
+}
+
+.list-item:has(input:checked) .list-swatch::before {
+  opacity: 0;
+}
+
+.list-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Controls                                                          */
+/* ------------------------------------------------------------------ */
+
+.button-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 10px 10px;
+  background: linear-gradient(var(--tray), var(--tray-2));
+}
+
+/* Segmented track: no per-button outlines, and concentric radii
+   (outer 10px = inner 7px + 3px padding) so the corners read as one shape. */
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--track);
+}
+
+.seg button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #454850;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.seg button:hover {
+  background: rgba(27, 28, 31, 0.07);
+}
+
+.seg button:active {
+  background: rgba(27, 28, 31, 0.12);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(16, 18, 23, 0.28);
+}
+
+.seg button[aria-pressed='true']:hover {
+  background: #2a2c31;
+}
+
+.seg button:focus-visible {
+  outline: 2px solid rgba(27, 28, 31, 0.5);
+  outline-offset: 1px;
+}
+
+.clear-btn {
+  width: 100%;
+  margin-top: auto;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--track);
+  color: #454850;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.clear-btn:hover {
+  background: var(--track-hover);
+  color: var(--ink);
+}
+
+.clear-btn:active {
+  background: var(--track-active);
+}
+
+.clear-btn:focus-visible {
+  outline: 2px solid rgba(27, 28, 31, 0.5);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Chart legend                                                      */
+/* ------------------------------------------------------------------ */
+
+.chart-legend {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 42%;
+  max-height: 60%;
+  overflow: hidden;
+  padding: 6px 11px 7px;
+  border: 1px solid rgba(27, 28, 31, 0.08);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  backdrop-filter: blur(8px) saturate(1.4);
+  box-shadow: var(--shadow-float);
+  color: #3d4047;
+  font-size: 12px;
+  line-height: 1.55;
+  pointer-events: none;
+}
+
+.chart-legend[hidden] {
+  display: none;
+}
+
+.chart-legend:not([hidden]) {
+  animation: legend-in 180ms var(--ease) both;
+}
+
+@keyframes legend-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Responsive                                                        */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) 168px;
+  }
+
+  .button-col {
+    padding: 8px 6px 6px;
+    gap: 6px;
+  }
+
+  .seg button,
+  .clear-btn {
+    padding: 5px 2px;
+    font-size: 12px;
+  }
+}
+
+/* Phones and portrait windows: stack the two panes instead of squeezing them. */
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+  }
+
+  .pane {
+    grid-template-rows: auto auto;
+  }
+
+  .pane + .pane {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .plot {
+    height: clamp(250px, 44vh, 440px);
+    padding: 8px 8px 2px 4px;
+  }
+
+  .panel {
+    height: clamp(210px, 30vh, 310px);
+    grid-template-columns: minmax(0, 1fr) minmax(118px, 30vw);
+  }
+
+  .list-col {
+    padding: 8px 6px 6px 8px;
+  }
+
+  .search {
+    font-size: 16px;
+  }
+
+  .list-item {
+    padding: 3px 6px;
+    font-size: 15.6px;
+    line-height: 1.45;
+  }
+
+  .button-col {
+    padding: 8px 6px 6px;
+    gap: 6px;
+  }
+
+  .seg button,
+  .clear-btn {
+    padding: 6px 2px;
+    font-size: 12.5px;
+  }
+}
+
+/* Short landscape windows (phone in landscape). */
+@media (max-height: 480px) and (orientation: landscape) {
+  .plot {
+    padding: 6px 8px 0 4px;
+  }
+
+  .list-col {
+    padding: 4px 6px;
+  }
+
+  .search {
+    margin-bottom: 4px;
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+
+  .list-item {
+    padding: 0 4px;
+    font-size: 12.6px;
+    line-height: 1.3;
+  }
+
+  .button-col {
+    gap: 4px;
+    padding: 6px 5px 5px;
+  }
+
+  .seg button,
+  .clear-btn {
+    padding: 3px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
