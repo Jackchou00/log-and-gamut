@@ -118,6 +118,17 @@ function oLog2(x) {
   return 0.0855 * Math.log2(x + 0.0096) + 0.693;
 }
 
+function nikonNLog(x) {
+  if (x < 0.328) {
+    const shifted = x + 0.0075;
+    const code = shifted < 0
+      ? -650 * Math.pow(-shifted, 1 / 3)
+      : 650 * Math.pow(shifted, 1 / 3);
+    return code / 1023;
+  }
+  return (150 * Math.log(x) + 619) / 1023;
+}
+
 function vivoLog(x) {
   return x <= 0.006132
     ? 5.775961 * x + 0.092813
@@ -172,6 +183,7 @@ addCurve('Insta360 iLog', x => x < 0.01104854
 addCurve('Leica L-Log', x => x > 0.006
   ? 0.27 * Math.log10(1.3 * x + 0.0115) + 0.6
   : 8 * x + 0.09);
+addCurve('Nikon N-Log', nikonNLog);
 addCurve('Oppo O-Log', oLog);
 addCurve('Oppo O-Log2', oLog2);
 addCurve('Panasonic V-Log', x => x < 0.01
