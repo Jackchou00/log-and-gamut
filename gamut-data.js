@@ -9,6 +9,7 @@ const GAMUTS = [
   { name: "Canon Cinema Gamut", primaries: [[0.74, 0.27], [0.17, 1.14], [0.08, -0.1]], white: [0.3127, 0.329] },
   { name: "DJI D-Gamut", primaries: [[0.71, 0.31], [0.21, 0.88], [0.09, -0.08]], white: [0.3127, 0.329] },
   { name: "DJI D-Gamut2", primaries: [[0.7347, 0.2653], [0.16, 0.84], [0.09, -0.08]], white: [0.3127, 0.329] },
+  { name: "Fujifilm F-Gamut C", primaries: [[0.7347, 0.2653], [0.0263, 0.9737], [0.1173, -0.0224]], white: [0.3127, 0.329] },
   { name: "Panasonic V-Gamut", primaries: [[0.73, 0.28], [0.165, 0.84], [0.1, -0.03]], white: [0.3127, 0.329] },
   { name: "Rec.2020", primaries: [[0.708, 0.292], [0.17, 0.797], [0.131, 0.046]], white: [0.3127, 0.329] },
   { name: "RED Wide Gamut RGB", primaries: [[0.780308, 0.304253], [0.121595, 1.493994], [0.095612, -0.084589]], white: [0.3127, 0.329] },

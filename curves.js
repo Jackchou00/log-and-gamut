@@ -1,5 +1,5 @@
 // Encoding curves for the log / camera colour spaces in this repository.
-// Each function follows the forward encoding of the matching CTL transform.
+// Each function follows the forward encoding of the matching CTL transform or camera specification.
 
 const CURVES = [];
 
@@ -174,6 +174,12 @@ addCurve('DJI D-Log', x => x <= 0.0078
   ? 6.025 * x + 0.0929
   : Math.log10(x * 0.9892 + 0.0108) * 0.256663 + 0.584555);
 addCurve('DJI D-Log 2', dLog2);
+addCurve('Fujifilm F-Log', x => x < 0.00089
+  ? 8.735631 * x + 0.092864
+  : 0.344676 * Math.log10(0.555556 * x + 0.009468) + 0.790453);
+addCurve('Fujifilm F-Log2', x => x < 0.000889
+  ? 8.799461 * x + 0.092864
+  : 0.245281 * Math.log10(5.555556 * x + 0.064829) + 0.384316);
 addCurve('Huawei H-Log', x => x >= 0.01
   ? 0.2902 * Math.log10(5.555556 * x + 0.035852) + 0.470634
   : x >= -0.012179 ? 7.624634 * x + 0.092864 : 0);
