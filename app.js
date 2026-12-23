@@ -420,7 +420,7 @@ const gamutDatasets = [
     backgroundColor: color,
     borderWidth: 3,
     pointRadius: 0,
-    pointHitRadius: 4,
+    pointHitRadius: ({ dataIndex, dataset }) => dataIndex === dataset.data.length - 1 ? 0 : 4,
     tension: 0,
     hidden: g.name !== defaultGamutName,
     _gamut: true
@@ -524,7 +524,7 @@ const gamutChart = new Chart(document.getElementById('gamut-chart'), {
     maintainAspectRatio: false,
     parsing: false,
     onResize: () => requestAnimationFrame(() => { positionGamutLegend(); applyGamutView(); }),
-    interaction: { mode: 'nearest', intersect: false },
+    interaction: { mode: 'nearest', intersect: true },
     elements: {
       line: { borderWidth: 3, tension: 0 },
       point: { radius: 0, hitRadius: 4 }
@@ -533,7 +533,6 @@ const gamutChart = new Chart(document.getElementById('gamut-chart'), {
       legend: { display: false },
       tooltip: {
         ...TOOLTIP_STYLE,
-        filter: item => !item.dataset._locus,
         callbacks: {
           label: item => `${item.dataset.label}  (${Number(item.parsed.x).toFixed(3)}, ${Number(item.parsed.y).toFixed(3)})`
         }
