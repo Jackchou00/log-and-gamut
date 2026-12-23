@@ -384,6 +384,11 @@ function gamutPolygon(gamut, space) {
   return pts;
 }
 
+function whitepointData(gamut, space) {
+  const [x, y] = space === '1976' ? xyToUv(...gamut.white) : gamut.white;
+  return [{ x, y }];
+}
+
 const GAMUT_DOMAINS = {
   '1931': { x: [0, 0.8], y: [0, 0.9] },
   '1976': { x: [0, 0.65], y: [0, 0.6] }
@@ -427,6 +432,26 @@ const gamutDatasets = [
     };
   })
 ];
+
+const whitepointDatasets = gamutDefs.map((g, i) => {
+  const slot = gamutItemColor.get(i + 1);
+  const color = slot === undefined ? '#c8c8c8' : colorForSlot(slot);
+  return {
+    type: 'scatter',
+    label: g.name,
+    data: whitepointData(g, state.gamutSpace),
+    borderColor: color,
+    pointBackgroundColor: '#fff',
+    pointBorderColor: color,
+    pointBorderWidth: 2,
+    pointRadius: 4,
+    pointHoverRadius: 5,
+    pointHitRadius: 6,
+    showLine: false,
+    hidden: g.name !== defaultGamutName,
+    _whitepoint: true
+  };
+});
 
 /* Painted CIE colour fill for the spectral locus.  The image covers the
    current axis domain and is clipped to the spectral locus by the plugin. */
@@ -556,7 +581,7 @@ const closedGamutPathsPlugin = {
 
 const gamutChart = new Chart(document.getElementById('gamut-chart'), {
   type: 'line',
-  data: { datasets: gamutDatasets },
+  data: { datasets: [...gamutDatasets, ...whitepointDatasets] },
   options: {
     animation: false,
     responsive: true,
@@ -573,8 +598,10 @@ const gamutChart = new Chart(document.getElementById('gamut-chart'), {
       tooltip: {
         ...TOOLTIP_STYLE,
         callbacks: {
-          title: items => ['Red', 'Green', 'Blue'][items[0].dataIndex % 3],
-          label: item => `${item.dataset.label}  (${Number(item.parsed.x).toFixed(3)}, ${Number(item.parsed.y).toFixed(3)})`
+          title: items => items[0].dataset._whitepoint
+            ? 'White'
+            : ['Red', 'Green', 'Blue'][items[0].dataIndex % 3],
+          label: item => `${item.dataset.label}  (${Number(item.parsed.x).toFixed(4)}, ${Number(item.parsed.y).toFixed(4)})`
         }
       }
     },
@@ -611,6 +638,15 @@ function gamutRangeForState() {
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   gamutDatasets.forEach(ds => {
     if (ds._locus || ds.hidden) return;
+    for (const p of ds.data) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+  });
+  whitepointDatasets.forEach(ds => {
+    if (ds.hidden) return;
     for (const p of ds.data) {
       if (p.x < minX) minX = p.x;
       if (p.x > maxX) maxX = p.x;
@@ -680,6 +716,7 @@ function refreshGamutCoords() {
   gamutDatasets[0].data = locusPoints(state.gamutSpace).map(([x, y]) => ({ x, y }));
   gamutDefs.forEach((g, i) => {
     gamutDatasets[i + 1].data = gamutPolygon(g, state.gamutSpace).map(([x, y]) => ({ x, y }));
+    whitepointDatasets[i].data = whitepointData(g, state.gamutSpace);
   });
 }
 
@@ -721,6 +758,8 @@ gamutDefs.forEach((g, i) => {
     }
     gamutDatasets[i + 1].hidden = !checkbox.checked;
     gamutChart.setDatasetVisibility(i + 1, checkbox.checked);
+    whitepointDatasets[i].hidden = !checkbox.checked;
+    gamutChart.setDatasetVisibility(gamutDatasets.length + i, checkbox.checked);
     applyGamutColors();
     applyGamutView();
   });
@@ -746,6 +785,10 @@ document.getElementById('gamut-clear').addEventListener('click', () => {
     gamutChart.setDatasetVisibility(i, false);
     gamutCheckboxes[i - 1].checked = false;
   });
+  whitepointDatasets.forEach((ds, i) => {
+    ds.hidden = true;
+    gamutChart.setDatasetVisibility(gamutDatasets.length + i, false);
+  });
   gamutSearch.value = '';
   filterGamutList();
   applyGamutColors();
@@ -758,6 +801,8 @@ function applyGamutColors() {
     const color = slot === undefined ? '#c8c8c8' : colorForSlot(slot);
     gamutDatasets[i + 1].borderColor = color;
     gamutDatasets[i + 1].backgroundColor = color;
+    whitepointDatasets[i].borderColor = color;
+    whitepointDatasets[i].pointBorderColor = color;
     if (gamutSwatches[i]) gamutSwatches[i].style.backgroundColor = slot === undefined ? 'transparent' : color;
   });
   updateGamutLegend();
