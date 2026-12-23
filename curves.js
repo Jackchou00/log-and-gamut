@@ -207,4 +207,4 @@ addCurve('Sony S-Log2 (12-bit)', x => sonyArchivedSLog(x, 2, 12));
 // transfer function, so they are represented by a single entry.
 addCurve('Sony S-Log3', slog3);
 addCurve('Xiaomi Mi-Log', miLog);
-addCurve('vivo Log', vivoLog);
+addCurve('Vivo Log', vivoLog);

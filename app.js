@@ -59,10 +59,10 @@ function colorForSlot(slot) {
 
 const state = {
   curveBase: '18',      // '18' | '100'
-  curveRange: 'lock',   // 'lock' | 'auto'
+  curveRange: 'auto',   // 'lock' | 'auto'
   curveY: 'unit',       // 'unit' | '10bit'
   gamutSpace: '1931',   // '1931' | '1976'
-  gamutRange: 'lock',   // 'lock' | 'auto'
+  gamutRange: 'auto',   // 'lock' | 'auto'
   gamutColor: 'on'      // 'on' | 'off'
 };
 
@@ -414,16 +414,16 @@ const gamutDatasets = [
     const slot = gamutItemColor.get(i + 1);
     const color = slot === undefined ? '#c8c8c8' : colorForSlot(slot);
     return {
-    label: g.name,
-    data: gamutPolygon(g, state.gamutSpace).map(([x, y]) => ({ x, y })),
-    borderColor: color,
-    backgroundColor: color,
-    borderWidth: 3,
-    pointRadius: 0,
-    pointHitRadius: ({ dataIndex, dataset }) => dataIndex === dataset.data.length - 1 ? 0 : 4,
-    tension: 0,
-    hidden: g.name !== defaultGamutName,
-    _gamut: true
+      label: g.name,
+      data: gamutPolygon(g, state.gamutSpace).map(([x, y]) => ({ x, y })),
+      borderColor: color,
+      backgroundColor: color,
+      borderWidth: 3,
+      pointRadius: 0,
+      pointHitRadius: ({ dataIndex, dataset }) => dataIndex === dataset.data.length - 1 ? 0 : 4,
+      tension: 0,
+      hidden: g.name !== defaultGamutName,
+      _gamut: true
     };
   })
 ];
@@ -515,6 +515,45 @@ function gamutTickBuilder(scale) {
   scale.ticks = ticks;
 }
 
+// Draw gamut outlines as closed canvas paths so all three primaries share the same join.
+const closedGamutPathsPlugin = {
+  id: 'closedGamutPaths',
+  beforeDatasetDraw(chart, args) {
+    const dataset = chart.data.datasets[args.index];
+    if (!dataset || !dataset._gamut) return;
+
+    const area = chart.chartArea;
+    const x = chart.scales.x;
+    const y = chart.scales.y;
+    const points = dataset.data.slice(0, -1);
+    const style = args.meta.dataset.options;
+    if (!area || points.length < 3 || !style.borderWidth) return false;
+
+    const ctx = chart.ctx;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(area.left, area.top, area.width, area.height);
+    ctx.clip();
+    ctx.beginPath();
+    points.forEach((point, index) => {
+      const px = x.getPixelForValue(point.x);
+      const py = y.getPixelForValue(point.y);
+      if (index === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = style.borderColor;
+    ctx.lineWidth = style.borderWidth;
+    ctx.lineCap = style.borderCapStyle;
+    ctx.lineJoin = style.borderJoinStyle;
+    ctx.setLineDash(style.borderDash);
+    ctx.lineDashOffset = style.borderDashOffset;
+    ctx.stroke();
+    ctx.restore();
+    return false;
+  }
+};
+
 const gamutChart = new Chart(document.getElementById('gamut-chart'), {
   type: 'line',
   data: { datasets: gamutDatasets },
@@ -562,7 +601,7 @@ const gamutChart = new Chart(document.getElementById('gamut-chart'), {
       }
     }
   },
-  plugins: [chromaFillPlugin]
+  plugins: [chromaFillPlugin, closedGamutPathsPlugin]
 });
 
 function gamutRangeForState() {

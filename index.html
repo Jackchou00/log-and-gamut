@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="vendor/chart.umd.min.js" defer></script>
   <script src="curves.js" defer></script>
@@ -25,14 +26,14 @@
       </div>
       <div class="panel">
         <div class="list-col">
-          <input id="curve-search" class="search" type="search" placeholder="Search" aria-label="Search curves" autocomplete="off"
-            spellcheck="false">
+          <input id="curve-search" class="search" type="search" placeholder="Search" aria-label="Search curves"
+            autocomplete="off" spellcheck="false">
           <div id="curve-list" class="list" role="group" aria-label="Curves"></div>
         </div>
         <div class="button-col">
           <div class="seg" data-control="curve-x-range" data-label="Range" role="group" aria-label="X-axis range">
-            <button type="button" data-value="lock" aria-pressed="true">Lock</button>
-            <button type="button" data-value="auto" aria-pressed="false">Auto</button>
+            <button type="button" data-value="lock" aria-pressed="false">Lock</button>
+            <button type="button" data-value="auto" aria-pressed="true">Auto</button>
           </div>
           <div class="seg" data-control="curve-x-base" data-label="Baseline" role="group" aria-label="X-axis reference">
             <button type="button" data-value="18" aria-pressed="true">18%</button>
@@ -54,20 +55,22 @@
       </div>
       <div class="panel">
         <div class="list-col">
-          <input id="gamut-search" class="search" type="search" placeholder="Search" aria-label="Search gamuts" autocomplete="off"
-            spellcheck="false">
+          <input id="gamut-search" class="search" type="search" placeholder="Search" aria-label="Search gamuts"
+            autocomplete="off" spellcheck="false">
           <div id="gamut-list" class="list" role="group" aria-label="Gamuts"></div>
         </div>
         <div class="button-col">
           <div class="seg" data-control="gamut-range" data-label="Range" role="group" aria-label="X/Y range">
-            <button type="button" data-value="lock" aria-pressed="true">Lock</button>
-            <button type="button" data-value="auto" aria-pressed="false">Auto</button>
+            <button type="button" data-value="lock" aria-pressed="false">Lock</button>
+            <button type="button" data-value="auto" aria-pressed="true">Auto</button>
           </div>
-          <div class="seg" data-control="gamut-space" data-label="Chromaticity" role="group" aria-label="Chromaticity coordinate system">
+          <div class="seg" data-control="gamut-space" data-label="Chromaticity" role="group"
+            aria-label="Chromaticity coordinate system">
             <button type="button" data-value="1931" aria-pressed="true">CIE 1931</button>
             <button type="button" data-value="1976" aria-pressed="false">CIE 1976</button>
           </div>
-          <div class="seg" data-control="gamut-color" data-label="Face Color" role="group" aria-label="Chromaticity colors">
+          <div class="seg" data-control="gamut-color" data-label="Face Color" role="group"
+            aria-label="Chromaticity colors">
             <button type="button" data-value="on" aria-pressed="true">On</button>
             <button type="button" data-value="off" aria-pressed="false">Off</button>
           </div>

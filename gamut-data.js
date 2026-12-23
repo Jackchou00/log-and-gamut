@@ -18,7 +18,7 @@ const GAMUTS = [
   { name: "Sony S-Gamut3.Cine", primaries: [[0.766, 0.275], [0.225, 0.8], [0.089, -0.087]], white: [0.3127, 0.329] },
   { name: "Sony VENICE S-Gamut3", primaries: [[0.740464264304292, 0.27936437475066], [0.089241145423286, 0.893809528608105], [0.110488236673827, -0.052579333080476]], white: [0.3127, 0.329] },
   { name: "Sony VENICE S-Gamut3.Cine", primaries: [[0.775901871567345, 0.274502392854799], [0.188682902773355, 0.828684937020288], [0.101337382499301, -0.089187517306263]], white: [0.3127, 0.329] },
-  { name: "vivo Wide Gamut", primaries: [[0.7063, 0.2957], [0.1913, 0.9623], [0.1115, -0.0492]], white: [0.3127, 0.329] },
+  { name: "Vivo Wide Gamut", primaries: [[0.7063, 0.2957], [0.1913, 0.9623], [0.1115, -0.0492]], white: [0.3127, 0.329] },
 ];
 
 // CIE 1931 2-degree standard observer spectral locus (1 nm steps), generated
