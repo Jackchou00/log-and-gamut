@@ -573,6 +573,7 @@ const gamutChart = new Chart(document.getElementById('gamut-chart'), {
       tooltip: {
         ...TOOLTIP_STYLE,
         callbacks: {
+          title: items => ['Red', 'Green', 'Blue'][items[0].dataIndex % 3],
           label: item => `${item.dataset.label}  (${Number(item.parsed.x).toFixed(3)}, ${Number(item.parsed.y).toFixed(3)})`
         }
       }
