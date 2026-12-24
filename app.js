@@ -22,18 +22,30 @@ const COLOR_SEQUENCE = [
 ];
 const normalizeText = s => s.toLowerCase().replace(/[\s\-_.()]+/g, '');
 
-// Chart chrome: neutral greys and a tooltip that match the CSS tokens.
-const CHROME = {
-  grid: '#eef0f3',
-  axis: '#cdd0d6',
-  tick: '#7b7f88',
-  title: '#6c7079',
-  titleSize: 13.2
-};
+// Read the same tokens as the UI so canvas colours follow the system theme.
+function readChartTheme() {
+  const styles = getComputedStyle(document.documentElement);
+  const token = name => styles.getPropertyValue(`--${name}`).trim();
+  return {
+    grid: token('chart-grid'),
+    axis: token('chart-axis'),
+    tick: token('chart-tick'),
+    title: token('text-muted'),
+    titleSize: 13.2,
+    locus: token('chart-locus'),
+    whitepoint: token('chart-whitepoint'),
+    fillOpacity: Number(token('chart-fill-opacity')),
+    tooltip: {
+      backgroundColor: token('tooltip-bg'),
+      titleColor: token('tooltip-title'),
+      bodyColor: token('tooltip-text')
+    }
+  };
+}
+
+const CHROME = readChartTheme();
 const TOOLTIP_STYLE = {
-  backgroundColor: 'rgba(27, 28, 31, 0.92)',
-  titleColor: '#ffffff',
-  bodyColor: '#e6e7ea',
+  ...CHROME.tooltip,
   borderWidth: 0,
   cornerRadius: 6,
   padding: { x: 10, y: 8 },
@@ -404,7 +416,7 @@ function locusDataset(space) {
   return {
     label: '',
     data: locusPoints(space).map(([x, y]) => ({ x, y })),
-    borderColor: '#777',
+    borderColor: CHROME.locus,
     borderWidth: 1,
     pointRadius: 0,
     pointHitRadius: 0,
@@ -441,7 +453,7 @@ const whitepointDatasets = gamutDefs.map((g, i) => {
     label: g.name,
     data: whitepointData(g, state.gamutSpace),
     borderColor: color,
-    pointBackgroundColor: '#fff',
+    pointBackgroundColor: CHROME.whitepoint,
     pointBorderColor: color,
     pointBorderWidth: 2,
     pointRadius: 4,
@@ -525,7 +537,7 @@ const chromaFillPlugin = {
     });
     ctx.closePath();
     ctx.clip();
-    ctx.globalAlpha = 0.55;
+    ctx.globalAlpha = CHROME.fillOpacity;
     ctx.drawImage(image, area.left, area.top, area.width, area.height);
     ctx.restore();
   }
@@ -812,6 +824,24 @@ function applyGamutColors() {
 applyGamutColors();
 applyGamutView();
 applyCurveView();
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  Object.assign(CHROME, readChartTheme());
+  gamutDatasets[0].borderColor = CHROME.locus;
+  whitepointDatasets.forEach(ds => { ds.pointBackgroundColor = CHROME.whitepoint; });
+  for (const chart of [curveChart, gamutChart]) {
+    for (const axis of Object.values(chart.options.scales)) {
+      axis.grid.color = CHROME.grid;
+      axis.border.color = CHROME.axis;
+      axis.ticks.color = CHROME.tick;
+      axis.title.color = CHROME.title;
+    }
+    Object.assign(chart.options.plugins.tooltip, CHROME.tooltip);
+    chart.update('none');
+  }
+  positionCurveLegend();
+  positionGamutLegend();
+});
 
 // Canvas text does not reflow when the webfont finishes loading, so redraw once it is ready.
 if (document.fonts && document.fonts.ready) {

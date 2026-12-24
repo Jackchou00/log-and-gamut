@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --tray: #f7f7f9;
   --tray-2: #f2f3f5;
@@ -14,10 +15,84 @@
   --track-hover: #e1e4e9;
   --track-active: #d8dbe1;
   --focus: rgba(27, 28, 31, 0.12);
+  --focus-outline: rgba(27, 28, 31, 0.5);
+  --text-muted: #6c7079;
+  --control-text: #454850;
+  --control-hover: rgba(27, 28, 31, 0.07);
+  --control-active: rgba(27, 28, 31, 0.12);
+  --selected-bg: #1b1c1f;
+  --selected-hover: #2a2c31;
+  --selected-text: #ffffff;
+  --selected-shadow: 0 1px 2px rgba(16, 18, 23, 0.28);
+  --checkbox-line: #c6cad1;
+  --checkbox-hover: #8d929c;
+  --swatch-track: #e4e6ea;
+  --scrollbar: #d6d9df;
+  --scrollbar-hover: #b9bdc6;
+  --legend-bg: rgba(255, 255, 255, 0.86);
+  --legend-line: rgba(27, 28, 31, 0.08);
+  --legend-text: #3d4047;
+  --chart-grid: #eef0f3;
+  --chart-axis: #cdd0d6;
+  --chart-tick: #7b7f88;
+  --chart-locus: #777777;
+  --chart-whitepoint: #ffffff;
+  --chart-fill-opacity: 0.55;
+  --tooltip-bg: rgba(27, 28, 31, 0.92);
+  --tooltip-title: #ffffff;
+  --tooltip-text: #e6e7ea;
   --radius: 8px;
   --shadow-float: 0 1px 2px rgba(16, 18, 23, 0.06), 0 8px 20px rgba(16, 18, 23, 0.08);
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   --dur: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #232323;
+    --tray: #2a2a2a;
+    --tray-2: #2f2f2f;
+    --line: #383838;
+    --line-strong: #505050;
+    --line-hover: #6b6b6b;
+    --ink: #e1e1e1;
+    --text: #cccccc;
+    --text-faint: #969696;
+    --hover: #2e2e2e;
+    --active: #373737;
+    --track: #373737;
+    --track-hover: #414141;
+    --track-active: #4b4b4b;
+    --focus: rgba(184, 184, 184, 0.2);
+    --focus-outline: rgba(194, 194, 194, 0.7);
+    --text-muted: #ababab;
+    --control-text: #c7c7c7;
+    --control-hover: rgba(214, 214, 214, 0.08);
+    --control-active: rgba(214, 214, 214, 0.14);
+    --selected-bg: #606060;
+    --selected-hover: #6b6b6b;
+    --selected-text: #f0f0f0;
+    --selected-shadow: 0 1px 3px rgba(10, 10, 10, 0.24);
+    --checkbox-line: #6b6b6b;
+    --checkbox-hover: #a0a0a0;
+    --swatch-track: #4a4a4a;
+    --scrollbar: #505050;
+    --scrollbar-hover: #6c6c6c;
+    --legend-bg: rgba(46, 46, 46, 0.9);
+    --legend-line: rgba(214, 214, 214, 0.12);
+    --legend-text: #cccccc;
+    --chart-grid: #323232;
+    --chart-axis: #505050;
+    --chart-tick: #a3a3a3;
+    --chart-locus: #9b9b9b;
+    --chart-whitepoint: #e1e1e1;
+    --chart-fill-opacity: 0.4;
+    --tooltip-bg: rgba(62, 62, 62, 0.96);
+    --tooltip-title: #f0f0f0;
+    --tooltip-text: #d5d5d5;
+    --shadow-float: 0 1px 2px rgba(10, 10, 10, 0.16), 0 8px 20px rgba(10, 10, 10, 0.2);
+  }
 }
 
 * {
@@ -26,7 +101,6 @@
 
 html,
 body {
-  color-scheme: light;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -143,7 +217,7 @@ input {
   flex-direction: column;
   padding-right: 2px;
   scrollbar-width: thin;
-  scrollbar-color: #d6d9df transparent;
+  scrollbar-color: var(--scrollbar) transparent;
 }
 
 .list::-webkit-scrollbar {
@@ -154,12 +228,12 @@ input {
   border: 3px solid transparent;
   border-radius: 999px;
   corner-shape: squircle;
-  background: #d6d9df;
+  background: var(--scrollbar);
   background-clip: content-box;
 }
 
 .list::-webkit-scrollbar-thumb:hover {
-  background: #b9bdc6;
+  background: var(--scrollbar-hover);
   background-clip: content-box;
 }
 
@@ -211,7 +285,7 @@ input {
   width: 15px;
   height: 15px;
   margin: 0;
-  border: 1px solid #c6cad1;
+  border: 1px solid var(--checkbox-line);
   border-radius: 4px;
   corner-shape: squircle;
   appearance: none;
@@ -223,7 +297,7 @@ input {
 }
 
 .list-item input:hover {
-  border-color: #8d929c;
+  border-color: var(--checkbox-hover);
 }
 
 .list-item input:active {
@@ -231,8 +305,8 @@ input {
 }
 
 .list-item input:checked {
-  border-color: var(--ink);
-  background-color: var(--ink);
+  border-color: var(--selected-bg);
+  background-color: var(--selected-bg);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.4l2.3 2.3 4.5-5.1' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
@@ -258,7 +332,7 @@ input {
   inset: 0;
   border-radius: inherit;
   corner-shape: squircle;
-  background: #e4e6ea;
+  background: var(--swatch-track);
   transition: opacity 220ms var(--ease);
 }
 
@@ -310,7 +384,7 @@ input {
   top: calc(100% + 4px);
   left: 0;
   right: 0;
-  color: #6c7079;
+  color: var(--text-muted);
   font-size: 13.2px;
   font-weight: 500;
   line-height: 1.2;
@@ -327,7 +401,7 @@ input {
   border-radius: 7px;
   corner-shape: squircle;
   background: transparent;
-  color: #454850;
+  color: var(--control-text);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.3;
@@ -338,25 +412,25 @@ input {
 }
 
 .seg button:hover {
-  background: rgba(27, 28, 31, 0.07);
+  background: var(--control-hover);
 }
 
 .seg button:active {
-  background: rgba(27, 28, 31, 0.12);
+  background: var(--control-active);
 }
 
 .seg button[aria-pressed='true'] {
-  background: var(--ink);
-  color: #fff;
-  box-shadow: 0 1px 2px rgba(16, 18, 23, 0.28);
+  background: var(--selected-bg);
+  color: var(--selected-text);
+  box-shadow: var(--selected-shadow);
 }
 
 .seg button[aria-pressed='true']:hover {
-  background: #2a2c31;
+  background: var(--selected-hover);
 }
 
 .seg button:focus-visible {
-  outline: 2px solid rgba(27, 28, 31, 0.5);
+  outline: 2px solid var(--focus-outline);
   outline-offset: 1px;
 }
 
@@ -369,7 +443,7 @@ input {
   border-radius: 10px;
   corner-shape: squircle;
   background: var(--track);
-  color: #454850;
+  color: var(--control-text);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.3;
@@ -387,7 +461,7 @@ input {
 }
 
 .clear-btn:focus-visible {
-  outline: 2px solid rgba(27, 28, 31, 0.5);
+  outline: 2px solid var(--focus-outline);
   outline-offset: 2px;
 }
 
@@ -405,14 +479,14 @@ input {
   max-height: 60%;
   overflow: hidden;
   padding: 6px 11px 7px;
-  border: 1px solid rgba(27, 28, 31, 0.08);
+  border: 1px solid var(--legend-line);
   border-radius: var(--radius);
   corner-shape: squircle;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--legend-bg);
   -webkit-backdrop-filter: blur(8px) saturate(1.4);
   backdrop-filter: blur(8px) saturate(1.4);
   box-shadow: var(--shadow-float);
-  color: #3d4047;
+  color: var(--legend-text);
   font-size: 12px;
   line-height: 1.55;
   pointer-events: none;
